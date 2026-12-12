@@ -1,5 +1,31 @@
 import type { Ilist } from '../../interfaces';
 
+const DESCRIPTION_OPTIONS = [
+  'Armar tejido',
+  'Hilos flojos',
+  'Hilos crudos',
+  'Falla de navajas (no corta, hilos delgados o hilos gruesos)',
+  'Se enredó malla',
+  'Hilos enredados en rodillo',
+  'Meter y/o subir hilos',
+  'Revienta hilos',
+  'Refil enredado',
+  'Cambio de agujas',
+  'Ajustes de rollo (Se aflojó, recorrer o centrar rollo)',
+  'Se viste máquina',
+  'Ajustes de cabezal (Mover aros, cruces, altura de agujas o amortiguadores)',
+  'Ajuste de polea de tensión',
+  'Reventó resorte de agujas',
+  'No se atiende máquina por tener otra prioridad',
+  'Salió rollo',
+  'Cambio de rollo',
+  'Rollo sin bandera',
+  'Grumos',
+  'Defecto en rollo (Golpeado o mal embobinado)',
+  'Falla externa (Sin energía eléctrica o aire comprimido)',
+  'Paro por mantenimiento (anotar falla y refacciones usadas)',
+];
+
 interface EditableTableProps {
   list: Ilist[];
   setList: React.Dispatch<React.SetStateAction<Ilist[]>>;
@@ -12,16 +38,16 @@ export const EditableTable: React.FC<EditableTableProps> = ({
   function updateLocation(index: number, value: string) {
     setList((prevList) =>
       prevList.map((item, i) =>
-        i === index ? { ...item, location: value } : item
-      )
+        i === index ? { ...item, location: value } : item,
+      ),
     );
   }
 
   function updateDescription(index: number, value: string) {
     setList((prevList) =>
       prevList.map((item, i) =>
-        i === index ? { ...item, description: value } : item
-      )
+        i === index ? { ...item, description: value } : item,
+      ),
     );
     console.log(list);
   }
@@ -29,8 +55,8 @@ export const EditableTable: React.FC<EditableTableProps> = ({
   function stopActivity(index: number) {
     setList((prevList) =>
       prevList.map((item, i) =>
-        i === index ? { ...item, finishedAt: new Date() } : item
-      )
+        i === index ? { ...item, finishedAt: new Date() } : item,
+      ),
     );
   }
   return (
@@ -69,13 +95,20 @@ export const EditableTable: React.FC<EditableTableProps> = ({
                   ></textarea>
                 </td>
                 <td>
-                  <textarea
+                  <select
                     onChange={(e) => updateDescription(i, e.target.value)}
-                    placeholder="Enter description..."
-                    className="overflow-scroll px-2 resize-none border border-gray-300 rounded-md"
                     value={item.description}
-                  ></textarea>
+                    className="px-2 border border-gray-300 rounded-md"
+                  >
+                    <option value="">Select an option...</option>
+                    {DESCRIPTION_OPTIONS.map((option, index) => (
+                      <option key={option} value={option}>
+                        {index + 1}. {option}
+                      </option>
+                    ))}
+                  </select>
                 </td>
+
                 <td className="px-6 py-4 whitespace-nowrap">
                   <button
                     onClick={() => stopActivity(i)}

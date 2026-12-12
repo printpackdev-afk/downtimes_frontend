@@ -15,7 +15,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../backend2Node/public', // Relative to frontend folder
+    outDir: 'dist', // 
     emptyOutDir: true, // Optional: Clears the directory before building
   },
 })
