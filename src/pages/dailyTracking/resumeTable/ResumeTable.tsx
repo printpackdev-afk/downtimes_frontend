@@ -6,30 +6,42 @@ interface ResumeTableProps{
 }
 
 export const ResumeTable: React.FC<ResumeTableProps> = ({list}) => {
-  const getNameFromStorage = () => {
-    try {
-      const storedName = localStorage.getItem('name');
-      if (!storedName) return "";
-      const parsedName = JSON.parse(storedName);
-      return parsedName || "";
-    } catch (error) {
-      console.error("Error parsing name from localStorage:", error);
-      return "";
-    }
-  };
+  // const getNameFromStorage = () => {
+  //   try {
+  //     const storedName = localStorage.getItem('name');
+  //     if (!storedName) return "";
+  //     const parsedName = JSON.parse(storedName);
+  //     return parsedName || "";
+  //   } catch (error) {
+  //     console.error("Error parsing name from localStorage:", error);
+  //     return "";
+  //   }
+  // };
 
-  const initialName = getNameFromStorage();
-  const formatHours = (date: Date | null): string => {
-    if (!date) return "-";
-    const hours = (date.getHours()).toString().padStart(2, "0");
-    const minutes = date.getMinutes().toString().padStart(2, "0");
-    return `${hours}:${minutes}`;
-  };
-  const formatDate = (date: Date | null): string => {
-    if (!date) return "-";
-    return date.toLocaleDateString('en-GB'); // Formats as DD/MM/YYYY
-  };
+  // const initialName = getNameFromStorage();
+  // const formatHours = (date: Date | null): string => {
+  //   if (!date) return "-";
+  //   const hours = (date.getHours()).toString().padStart(2, "0");
+  //   const minutes = date.getMinutes().toString().padStart(2, "0");
+  //   return `${hours}:${minutes}`;
+  // };
+  // const formatDate = (date: Date | null): string => {
+  //   if (!date) return "-";
+  //   return date.toLocaleDateString('en-GB'); // Formats as DD/MM/YYYY
+  // };
   
+  // const shiftCalculation = (start: Date|null): string => {
+  //   if(!start){
+  //     return "nocturno"
+  //   }
+  //   const hours = start.getHours();
+    
+  //   if (hours >= 6 && hours < 18) {
+  //     return "mañana";
+  //   } else {
+  //     return "nocturno";
+  //   }
+  // };
   const calculateDuration = (start: Date | null, end: Date | null): string => {
     if (!start || !end) return '-';
     
@@ -38,7 +50,7 @@ export const ResumeTable: React.FC<ResumeTableProps> = ({list}) => {
     
     return `${durationMinutes}`;
   };
-
+  
 
   return(
   <div className="overflow-x-auto">
@@ -54,24 +66,17 @@ export const ResumeTable: React.FC<ResumeTableProps> = ({list}) => {
                 : 'bg-white hover:bg-gray-50'
             }`}
           >
-            <td className="px-4">
-              <span>{initialName}</span>
-            </td>
-            <td className="px-4">
+{/*             <td className="px-4">
               <span>{formatDate(item.startedAt)}</span>
-            </td>            
-            <td className="px-6 py-4 whitespace-nowrap">
-              {formatHours(item.startedAt)}
-            </td>
-            <td className="px-6 py-4 whitespace-nowrap">
-              {formatHours(item.finishedAt)}
-            </td>
-            <td className="px-4">
-              <span>Operador</span>
-            </td>        
+            </td>                <td className="px-4">
+              <span>{shiftCalculation(item.startedAt)}</span>
+            </td>     */}        
             <td className="px-4">
               <span>{item.location}</span>
             </td>
+            <td>
+              <span>{item.description}</span>
+            </td>    
             <td className="px-6 py-4 whitespace-nowrap">
               <span
                 className={`text-sm font-medium ${
@@ -80,10 +85,17 @@ export const ResumeTable: React.FC<ResumeTableProps> = ({list}) => {
               >
                 {calculateDuration(item.startedAt, item.finishedAt)}
               </span>
-            </td>         
-            <td>
-              <span>{item.description}</span>
-            </td>       
+            </td>        
+
+
+{/*             <td className="px-6 py-4 whitespace-nowrap">
+              {formatHours(item.startedAt)}
+            </td>
+            <td className="px-6 py-4 whitespace-nowrap">
+              {formatHours(item.finishedAt)}
+            </td> */}
+    
+
           </tr>
         ))}
       </tbody>
