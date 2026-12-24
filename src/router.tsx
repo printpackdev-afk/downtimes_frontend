@@ -2,12 +2,8 @@
 import { createBrowserRouter} from "react-router";
 import { Auth } from "./pages/auth/Auth";
 import { LayoutPrivate } from "./layouts/Private";
-import { PremiumPage } from "./pages/dailyTracking/PremiumPage";
-import { GenerateOrders } from "./pages/Generate Orders/GenerateOrders";
-import { FreePage } from "./pages/dailyTracking/FreePage";
-import { ViewOrders } from "./pages/View Orders/ViewOrders";
-import { MyOrders } from "./pages/My orders/MyOrders";
-import { PreventivesPage } from "./pages/PreventivesPage/PreventivesPage";
+import BasePage2 from "./pages/dailyTracking/BasePage2";
+import { RawData } from "./pages/rawData/Rawdata";
 
 export const router = createBrowserRouter([
   {
@@ -17,43 +13,23 @@ export const router = createBrowserRouter([
   },
   {
     path: "/",
-    element:<FreePage/>,
-    index:true
-  },
-  {
-    path: "/private",
     element: <LayoutPrivate/>,
-    errorElement:<PremiumPage/>,
+    errorElement:<BasePage2/>,
     children:[
       {
         index:true,
-        element:<PremiumPage/>
+        element:<BasePage2/>
       },
       {
-        path:"/private/daily-tracking",
-        element:<PremiumPage/>
+        path:"/raw_data",
+        element:<RawData/>
       },
-      {
-        path:"/private/generate-orders",
-        element:<GenerateOrders/>
-      },
-      {
-        path:"/private/view-orders",
-        element:<ViewOrders/>
-      },
-      {
-        path:"/private/my-orders",
-        element:<MyOrders/>
-      },
-      {
-        path:"/private/preventives",
-        element:<PreventivesPage/>
-      }
+    
     ]
   },
   {
     path:"*",
-    element:<FreePage/>
+    element:<BasePage2/>
   }
 ]);
 

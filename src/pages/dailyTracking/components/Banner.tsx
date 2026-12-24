@@ -1,10 +1,12 @@
-import type { Ilist } from '../../interfaces';
+import type { IDowntimeCause, IMachine, IDowntimeDB } from '../../../interfaces';
 
 interface HeaderProps {
-  setList: React.Dispatch<React.SetStateAction<Ilist[]>>;
+  machines:IMachine[],
+  downtimeCauses:IDowntimeCause[]
+  setList: React.Dispatch<React.SetStateAction<IDowntimeDB[]>>;
 }
 
-export const Header: React.FC<HeaderProps> = ({ setList }) => {
+export const Banner: React.FC<HeaderProps> = ({ setList,machines,downtimeCauses }) => {
   const getNameFromStorage = () => {
     try {
       const storedName = localStorage.getItem('name');
@@ -19,15 +21,20 @@ export const Header: React.FC<HeaderProps> = ({ setList }) => {
 
   const initialName = getNameFromStorage();
 
-  function startNewActivity() {
-    const startedAt = new Date();
-    const newActivity = {
-      startedAt,
-      finishedAt: null,
-      description: '',
-      location: '',
+  function startNewDowntime() {
+    const started_at = new Date();
+    const newDowntime:IDowntimeDB = {
+      started_at,
+      finished_at: null,
+      details: '',
+      machine_id: machines[0].machine_id,
+      cause_id: downtimeCauses[0].cause_id,
+      machine_name:"",
+      cause_description:"",
+      downtime_id: null
+
     };
-    setList((prevList) => [newActivity,...prevList]);
+    setList((prevList) => [newDowntime,...prevList]);
   }
   return (
     <div className="flex items-center justify-between mb-8">
@@ -38,7 +45,7 @@ export const Header: React.FC<HeaderProps> = ({ setList }) => {
           </p>
       </div>
       <button
-        onClick={startNewActivity}
+        onClick={startNewDowntime}
         className="bg-gradient-to-r active:scale-85 active:shadow-inner active:from-blue-700 active:to-purple-800 from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 flex items-center space-x-2"
       >
         <span>+</span>

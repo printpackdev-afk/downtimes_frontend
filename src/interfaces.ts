@@ -1,4 +1,35 @@
-//My react app can map an array with these fields
+
+export interface IDowntimeCause{
+  cause_id:number,
+  description:string
+}
+
+export interface IMachine{
+  machine_id:string,
+  name:string,
+  area_id:string,
+}
+
+export interface INewDowntime{
+  downtime_id?: string;
+  machine_id: string;
+  cause_id: number ;
+  started_at: Date;
+  details: string | null;
+  finished_at: Date | null;
+}
+
+export interface IDowntimeDB {
+  downtime_id: string|null;
+  machine_id: string;
+  machine_name: string;
+  cause_id: number;
+  cause_description: string;
+  started_at: Date;
+  details: string | null;
+  finished_at: Date | null;
+}
+
 //const [list, setList] = useState<Ilist[]>(defaultTasks)
 export interface Ilist {
   description: string
@@ -7,7 +38,6 @@ export interface Ilist {
   finishedAt: Date | null
 }
 
-//But my database is delivering me an array with these fields
 export interface DBlist{
   activity_id:string
   user_id:string
@@ -18,7 +48,6 @@ export interface DBlist{
   created_at:string
   updated_at:string
 }
-
 export interface IOrder {
   user_id: string;
   order_id: number;

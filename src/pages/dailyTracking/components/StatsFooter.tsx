@@ -1,7 +1,7 @@
-import type { Ilist } from "../../interfaces";
+import type { IDowntimeDB} from "../../../interfaces";
 
 interface StatsFooterProps{
-  list:Ilist[]
+  list:IDowntimeDB[]
 }
 
 export const StatsFooter: React.FC<StatsFooterProps> = ({list}) => {
@@ -13,13 +13,13 @@ export const StatsFooter: React.FC<StatsFooterProps> = ({list}) => {
       </div>
       <div className="bg-white rounded-lg p-4 shadow-md">
         <div className="text-2xl font-bold text-green-600">
-          {list.filter((item) => item.finishedAt).length}
+          {list.filter((item) => item.finished_at).length}
         </div>
         <div className="text-sm text-gray-600">Completed</div>
       </div>
       <div className="bg-white rounded-lg p-4 shadow-md">
         <div className="text-2xl font-bold text-orange-600">
-          {list.filter((item) => !item.finishedAt).length}
+          {list.filter((item) => !item.finished_at).length}
         </div>
         <div className="text-sm text-gray-600">In Progress</div>
       </div>

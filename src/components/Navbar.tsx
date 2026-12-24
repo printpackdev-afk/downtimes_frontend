@@ -10,11 +10,8 @@ export const Navbar:React.FC<NavbarProps>=({isVisible,setIsVisible})=> {
 
 
   const links = [
-    { to: "/private/daily-tracking", label: "Daily Tracking" },
-    { to: "/private/generate-orders", label: "Generate Orders" },
-    { to: "/private/view-orders", label: "View Orders" },
-    { to: "/private/my-orders", label: "My Orders" },
-    { to: "/private/preventives", label: "Preventives" },
+    { to: "/", label: "Daily Tracking" },
+    { to: "/raw_data", label: "Raw data" },
   ];
 
   return (
