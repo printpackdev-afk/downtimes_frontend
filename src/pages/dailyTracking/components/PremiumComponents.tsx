@@ -12,6 +12,7 @@ interface PremiumComponentsProps {
 
 export const PremiumComponents: React.FC<PremiumComponentsProps> = ({ 
   list, 
+  setList
 }) => {
   const [serverMessage,setServerMessage]=useState("")
   const [isLoading,setIsLoading]=useState(false)
@@ -21,12 +22,10 @@ export const PremiumComponents: React.FC<PremiumComponentsProps> = ({
     setIsLoading(true)
     setServerMessage("")
     fetch('/api/downtimes', {
-      method: 'POST',
+      method: 'PUT',
       body: JSON.stringify({ newDowntimes:list }),
       headers: {
-      'Content-Type': 'application/json',
-      // Add authentication headers if needed:
-      // 'Authorization': `Bearer ${token}`
+      'Content-Type': 'application/json'
     },
     })
     .then(res => {
@@ -38,6 +37,7 @@ export const PremiumComponents: React.FC<PremiumComponentsProps> = ({
     })
     .then(data => {
       setServerMessage(data.message);
+      setList(data.downtimes);
     })
     .catch(error => {
       setServerMessage('Error saving activities')

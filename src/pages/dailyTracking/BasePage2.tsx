@@ -66,8 +66,10 @@ const BasePage2= () => {
       <Fish/>
       <Navbar isVisible={isVisible} setIsVisible={setIsVisible} />
       <div className="max-w-6xl mx-auto">
-        <span>{serverMessage}</span>
-        {isLoading?<Loader/>:""}
+        <div className='mx-15'>
+          <span >{serverMessage}</span>
+          {isLoading?<Loader/>:""}
+        </div>
         <Banner setList={setList} downtimeCauses={downtimeCauses} machines={machines}/>
 
         {/* Table Container */}

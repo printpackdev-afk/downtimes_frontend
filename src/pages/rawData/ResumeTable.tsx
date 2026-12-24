@@ -1,5 +1,15 @@
 import type { IDowntimeDB } from "../../interfaces";
 import { HeadTable } from "./HeadTable";
+/* export interface IDowntimeDB {
+  downtime_id: string|null;
+  machine_id: string;
+  machine_name: string;
+  cause_id: number;
+  cause_description: string;
+  started_at: Date;
+  details: string | null;
+  finished_at: Date | null;
+} */
 
 interface ResumeTableProps {
   list: IDowntimeDB[];
