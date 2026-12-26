@@ -1,8 +1,7 @@
 
-import {  useState } from "react";
 import type { IDowntimeDB} from "../../../interfaces";
-import {  useNavigate } from "react-router";
 import { Loader } from "../../../components/Loader/Loader";
+import { useErrorStore } from "../../../stores/errorStore";
 
 
 interface PremiumComponentsProps {
@@ -14,9 +13,7 @@ export const PremiumComponents: React.FC<PremiumComponentsProps> = ({
   list, 
   setList
 }) => {
-  const [serverMessage,setServerMessage]=useState("")
-  const [isLoading,setIsLoading]=useState(false)
-  const navigate=useNavigate()
+  const { serverMessage, isLoading, setIsLoading, setServerMessage } = useErrorStore();
 
   function saveDowntimes() {
     setIsLoading(true)
@@ -66,7 +63,7 @@ export const PremiumComponents: React.FC<PremiumComponentsProps> = ({
       localStorage.setItem('list', "");
       localStorage.setItem('name', "");
       if(data.ok==true){
-        navigate("/")
+        window.location.href = '/auth';
       }
 
     })
@@ -80,19 +77,19 @@ export const PremiumComponents: React.FC<PremiumComponentsProps> = ({
 
   }
 return (
-  <div className="flex  flex-col m-10 rounded-2xl items-center justify-center bg-gradient-to-b from-gray-900 to-black text-center p-8">
+  <div className="flex  flex-col m-10 rounded-2xl items-center justify-center bg-linear-to-b from-gray-900 to-black text-center p-8">
     <div className="flex flex-col md:flex-row space-x-6 gap-4">
       <button
         onClick={saveDowntimes}
         disabled={isLoading}
-        className="px-6 py-3 rounded-2xl font-semibold text-black bg-gradient-to-r from-yellow-400 via-yellow-300 to-yellow-500 shadow-lg hover:shadow-yellow-500/40 transition transform hover:-translate-y-1 hover:scale-105"
+        className="px-6 py-3 rounded-2xl font-semibold text-black bg-linear-to-r from-yellow-400 via-yellow-300 to-yellow-500 shadow-lg hover:shadow-yellow-500/40 transition transform hover:-translate-y-1 hover:scale-105"
       >{isLoading?<Loader/>:`Save downtimes`}
       </button>
 
       <button
         onClick={Logout}
         disabled={isLoading}
-        className="px-6 py-3 rounded-2xl font-semibold text-black bg-gradient-to-r from-yellow-500 via-yellow-400 to-yellow-300 shadow-lg hover:shadow-yellow-500/40 transition transform hover:-translate-y-1 hover:scale-105"
+        className="px-6 py-3 rounded-2xl font-semibold text-black bg-linear-to-r from-yellow-500 via-yellow-400 to-yellow-300 shadow-lg hover:shadow-yellow-500/40 transition transform hover:-translate-y-1 hover:scale-105"
       >
         Log out
       </button>

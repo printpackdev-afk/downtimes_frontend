@@ -2,7 +2,7 @@
 import { createBrowserRouter} from "react-router";
 import { Auth } from "./pages/auth/Auth";
 import { LayoutPrivate } from "./layouts/Private";
-import BasePage2 from "./pages/dailyTracking/BasePage2";
+import DailyTracking from "./pages/dailyTracking/DailyTracking";
 import { RawData } from "./pages/rawData/Rawdata";
 
 export const router = createBrowserRouter([
@@ -14,11 +14,11 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <LayoutPrivate/>,
-    errorElement:<BasePage2/>,
+    errorElement:<DailyTracking/>,
     children:[
       {
         index:true,
-        element:<BasePage2/>
+        element:<DailyTracking/>
       },
       {
         path:"/raw_data",
@@ -29,7 +29,7 @@ export const router = createBrowserRouter([
   },
   {
     path:"*",
-    element:<BasePage2/>
+    element:<DailyTracking/>
   }
 ]);
 

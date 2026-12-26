@@ -1,4 +1,5 @@
 import type { IDowntimeCause, IDowntimeDB, IMachine } from '../../../interfaces';
+import { saveDowntimes } from '../functions/saveDowntimes';
 import { EditableDateTime } from './EditableDateTime';
 
 interface EditableTableProps {
@@ -38,11 +39,14 @@ export const EditableTable: React.FC<EditableTableProps> = ({
   }
 
   function stopActivity(index: number) {
-    setList((prevList) =>
-      prevList.map((item, i) =>
-        i === index ? { ...item, finished_at: new Date() } : item,
-      ),
+
+    const updatedList = list.map((item, i) =>
+      i === index ? { ...item, finished_at: new Date() } : item,
     );
+
+    setList(updatedList);
+
+    saveDowntimes(updatedList, setList);
   }
 
   function updateItem(id: string|null, patch: Partial<IDowntimeDB>) {
@@ -58,7 +62,7 @@ export const EditableTable: React.FC<EditableTableProps> = ({
     <div className="bg-white rounded-xl shadow-lg overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full table-fixed text-sm">
-          <thead className="bg-gradient-to-r from-gray-50 to-gray-100">
+          <thead className="bg-linear-to-r from-gray-50 to-gray-100">
             <tr>
               <th className="w-[22%] px-2 py-3 text-left text-xs">
                 Equipo

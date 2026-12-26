@@ -1,17 +1,16 @@
 import type { IDowntimeDB } from '../../../interfaces';
+import { useErrorStore } from '../../../stores/errorStore';
 
-export const fetchDowntimes = (
-  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
-  setServerMessage: React.Dispatch<React.SetStateAction<string>>,
+export function saveDowntimes(
+  list: IDowntimeDB[],
   setList: React.Dispatch<React.SetStateAction<IDowntimeDB[]>>,
-  onlyLast24Hours:boolean
-) => {
+) {
+  const { setIsLoading, setServerMessage } = useErrorStore.getState();
   setIsLoading(true);
   setServerMessage('');
-  const endpoint=onlyLast24Hours?'/api/downtimes/resourses':"/api/downtimes/"
-
-  fetch(endpoint, {
-    method: 'GET',
+  fetch('/api/downtimes', {
+    method: 'PUT',
+    body: JSON.stringify({ newDowntimes: list }),
     headers: {
       'Content-Type': 'application/json',
     },
@@ -20,19 +19,18 @@ export const fetchDowntimes = (
       if (res.status === 401 || res.status == 403) {
         window.location.href = '/auth';
       }
+      console.log(res);
       return res.json();
     })
     .then((data) => {
-
-      console.log({data});
-      setList(data.downtimes);
       setServerMessage(data.message);
+      setList(data.downtimes);
     })
     .catch((error) => {
-      console.error(`Error fetching activities: ${error}`);
-      setServerMessage('Error fetching activities ');
+      setServerMessage('Error saving activities');
+      console.error('Error fetching activities:', error);
     })
     .finally(() => {
       setIsLoading(false);
     });
-};
+}

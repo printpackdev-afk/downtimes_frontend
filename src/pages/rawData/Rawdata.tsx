@@ -2,15 +2,17 @@ import {  useEffect, useState } from "react"
 import { Loader } from "../../components/Loader/Loader"
 import { ResumeTable } from "./ResumeTable"
 import type { IDowntimeDB } from "../../interfaces"
-import { fetchDowntimes } from "../dailyTracking/components/fetchResources"
+import { fetchDowntimes } from "../dailyTracking/functions/fetchDowntimes"
+import { useErrorStore } from "../../stores/errorStore"
 
 export const RawData=()=>{
   const [list,setList]=useState<IDowntimeDB[]>([])
-  const [isLoading,setIsLoading]=useState(true)
-  const [serverMessage,setServerMessage]=useState("")
+
+  const {isLoading, serverMessage} = useErrorStore();
   
   useEffect(()=>{
-    fetchDowntimes(setIsLoading,setServerMessage,setList,false);
+    fetchDowntimes(
+      setList)
   },[])
 
   return <>
