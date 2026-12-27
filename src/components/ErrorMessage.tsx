@@ -1,15 +1,14 @@
+import { useErrorStore } from "../stores/errorStore";
 import { Loader } from "./Loader/Loader";
 
-interface ErrorMessageProps {
-  message: string;
-  isLoading: boolean;
-}
+export const ErrorMessage=()=>{
 
-export const ErrorMessage:React.FC<ErrorMessageProps>=({message,isLoading})=>{
+    const {isLoading, serverMessage } = useErrorStore();
+
   return <>
     {
       isLoading?<Loader/>:
-      <span>{message}</span>
+      <span>{serverMessage}</span>
     }
   </>
 }

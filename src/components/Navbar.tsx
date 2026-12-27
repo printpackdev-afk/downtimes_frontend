@@ -12,6 +12,7 @@ export const Navbar:React.FC<NavbarProps>=({isVisible,setIsVisible})=> {
   const links = [
     { to: "/", label: "Daily Tracking" },
     { to: "/raw_data", label: "Raw data" },
+    { to: "/dashboard", label: "Dashboard" },
   ];
 
   return (
@@ -44,7 +45,7 @@ export const Navbar:React.FC<NavbarProps>=({isVisible,setIsVisible})=> {
 
       {/* Navigation Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white transition-all duration-300 ease-in-out z-40 ${
+        className={`fixed top-0 left-0 h-screen bg-linear-to-b from-gray-900 to-gray-800 text-white transition-all duration-300 ease-in-out z-40 ${
           isVisible ? "w-64" : "w-0 -translate-x-full"
         }`}
       >

@@ -23,14 +23,12 @@ export const fetchDowntimes = async (
     })
     .then(res => {
       if (!res.ok) {
-        console.log("res is not ok")
         window.location.href = '/auth';
         return;
       }    
       return res.json()
     })
     .then(data => {
-      console.log(data)
       setList(data.downtimes);
       setServerMessage(data.message)
       localStorage.setItem('list', "");
