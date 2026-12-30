@@ -5,6 +5,7 @@ import { LayoutPrivate } from "./layouts/Private";
 import DailyTracking from "./pages/dailyTracking/DailyTracking";
 import { RawData } from "./pages/rawData/Rawdata";
 import Dashboard from "./pages/dashboard/Dashboard";
+import Mttr from "./pages/mttr/mttr";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
       {
         path:"/dashboard",
         element:<Dashboard/>
+      },
+      {
+        path:"/mttr",
+        element:<Mttr/>
       },
     
     ]

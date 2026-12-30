@@ -13,6 +13,7 @@ export const Navbar:React.FC<NavbarProps>=({isVisible,setIsVisible})=> {
     { to: "/", label: "Daily Tracking" },
     { to: "/raw_data", label: "Raw data" },
     { to: "/dashboard", label: "Dashboard" },
+    { to: "/Mttr", label: "Mttr" },
   ];
 
   return (
